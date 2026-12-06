@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# your courses: sources, generated episodes, audio and videos stay on your machine
+projects/*
+!projects/.gitkeep
+
+# kit outputs (tests, snapshots, renders)
+kit/out/
+kit/episodes/*/script.md
+kit/episodes/*/subtitles.srt
+kit/episodes/*/tts_segments.json
+kit/episodes/*/tts_script.txt
+kit/episodes/*/audio/
+kit/episodes/*/render.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
