@@ -1,0 +1,23 @@
+{
+  "name": "coursereel",
+  "version": "0.1.0",
+  "description": "Turn course materials into 3Blue1Brown-style animated explainer videos with coding agents (Claude Code, Codex, Gemini CLI, OpenCode), TTS and a deterministic SVG animation engine.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node web/server.mjs",
+    "doctor": "node pipeline/doctor.mjs",
+    "pipeline": "node pipeline/cli.mjs",
+    "test": "npm run test:pipeline && npm run test:kit",
+    "test:pipeline": "node --test pipeline/test/*.test.mjs web/test/*.test.mjs",
+    "test:kit": "cd kit && node --test tests/*.test.mjs",
+    "setup": "npm install && npx playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1"
+  }
+}

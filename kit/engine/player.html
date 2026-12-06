@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Coursereel · Player</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+    <div id="overlay"><div id="section"></div><div id="subtitle"></div></div>
+  </div>
+  <div id="chrome" hidden>
+    <button id="play">▶</button>
+    <input id="scrub" type="range" min="0" step="0.01" value="0" />
+    <span id="time"></span>
+    <select id="scenes"></select>
+  </div>
+  <div id="error" hidden></div>
+  <script type="module">
+    import { boot } from './player.js';
+    boot();
+  </script>
+</body>
+</html>

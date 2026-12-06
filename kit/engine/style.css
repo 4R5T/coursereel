@@ -1,0 +1,86 @@
+:root {
+  --bg: #faf8f3;
+  --ink: #1e2329;
+  --muted: #7a828c;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", "Menlo", "Monaco", monospace;
+}
+html, body { margin: 0; padding: 0; background: #2a2a2a; }
+body.render { background: var(--bg); overflow: hidden; }
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg);
+  transform-origin: 0 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+#svg { position: absolute; left: 0; top: 0; }
+
+.txt { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.txt b { font-weight: 700; }
+.txt code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #efebe3;
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+}
+.txt .hl { padding: 0 0.18em; border-radius: 0.22em; }
+.txt .katex { font-size: 1em; line-height: 1.2; }
+.txt .katex-display { margin: 0; }
+.txt .katex-display > .katex { text-align: inherit; }
+.txt [class*="tp-"] { display: inline-block; transform-origin: 50% 50%; }
+
+#overlay { position: absolute; inset: 0; pointer-events: none; }
+#section {
+  position: absolute;
+  left: 80px;
+  top: 34px;
+  font-size: 26px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+#section .sec-num {
+  display: inline-block;
+  margin-right: 14px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: #eceae4;
+  color: #3d4550;
+  font-variant-numeric: tabular-nums;
+}
+#subtitle {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 30px;
+  text-align: center;
+  font-size: 38px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+#subtitle .line {
+  display: inline-block;
+  padding: 8px 26px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* interactive player chrome */
+#chrome {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex; gap: 12px; align-items: center;
+  padding: 8px 14px;
+  background: #111; color: #ddd;
+  font: 14px var(--sans);
+}
+#chrome[hidden] { display: none; }
+#chrome input[type=range] { flex: 1; }
+#chrome button, #chrome select { background: #333; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 3px 8px; }
+#error { position: fixed; top: 0; left: 0; right: 0; background: #b00020; color: #fff; padding: 12px; font: 16px monospace; white-space: pre-wrap; z-index: 9; }
